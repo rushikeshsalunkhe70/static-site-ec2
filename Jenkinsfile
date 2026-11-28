@@ -17,7 +17,7 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh '''
-                    sudo cp -r site/. /var/www/html/
+                     cp -r site/. /var/www/html/
                     sudo chown -R ubuntu:www-data /var/www/html/
                     sudo systemctl reload nginx
                 '''
