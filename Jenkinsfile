@@ -4,19 +4,23 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                echo 'GitHub repository connected successfully'
+                echo 'Getting source code from GitHub'
             }
         }
 
         stage('Build') {
             steps {
-                echo 'Build stage executed successfully'
+                echo 'Preparing website files'
             }
         }
 
         stage('Deploy') {
             steps {
-                echo 'Deployment stage executed successfully'
+                sh '''
+                    sudo cp -r site/. /var/www/html/
+                    sudo chown -R ubuntu:www-data /var/www/html/
+                    sudo systemctl reload nginx
+                '''
             }
         }
     }
