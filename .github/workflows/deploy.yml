@@ -1,4 +1,4 @@
-
+  
 name: Deploy Static Website to AWS EC2
 
 on:
@@ -55,5 +55,5 @@ jobs:
           scp -i $keyPath -o UserKnownHostsFile=$knownHosts -o StrictHostKeyChecking=yes -r site/. "$($env:EC2_USER)@$($env:EC2_HOST):/home/ubuntu/deploy-temp/"
           if ($LASTEXITCODE -ne 0) { throw "File transfer failed" }
 
-          ssh -i $keyPath -o UserKnownHostsFile=$knownHosts -o StrictHostKeyChecking=yes "$($env:EC2_USER)@$($env:EC2_HOST)" "sudo cp -r /home/ubuntu/deploy-temp/. /var/www/html/ && sudo nginx -t && sudo systemctl reload nginx"
+          ssh -i $keyPath -o UserKnownHostsFile=$knownHosts -o StrictHostKeyChecking=yes "$($env:EC2_USER)@$($env:EC2_HOST)" "sudo cp /home/ubuntu/deploy-temp/index1.html /var/www/html/index.html && sudo cp /home/ubuntu/deploy-temp/style.css /var/www/html/styles.css && sudo cp /home/ubuntu/deploy-temp/script1.js /var/www/html/script.js && sudo nginx -t && sudo systemctl reload nginx"
           if ($LASTEXITCODE -ne 0) { throw "Website deployment failed" }
