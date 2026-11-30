@@ -18,9 +18,9 @@ jobs:
       - name: Validate website files
         shell: powershell
         run: |
-          if (!(Test-Path "site/index.html")) { throw "index.html missing" }
-          if (!(Test-Path "site/styles.css")) { throw "styles.css missing" }
-          if (!(Test-Path "site/script.js")) { throw "script.js missing" }
+          if (!(Test-Path "site/index1.html")) { throw "index1.html missing" }
+          if (!(Test-Path "site/style.css")) { throw "style.css missing" }
+          if (!(Test-Path "site/script1.js")) { throw "script1.js missing" }
           Write-Host "Website files validated successfully"
 
       - name: Configure SSH
